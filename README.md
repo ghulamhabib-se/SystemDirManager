@@ -33,7 +33,7 @@ A lightweight Node.js command-line tool for real-time CPU and memory monitoring,
 
 ## Usage
 
-Run the CLI from any folder in your terminal using the `xSysman` command:
+Run the CLI from any folder in your terminal using the `xsysman` command:
 
 ```bash
 xsysman
