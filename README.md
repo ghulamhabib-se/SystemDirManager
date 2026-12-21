@@ -65,7 +65,7 @@ Ensure your `package.json` includes the ES module flag and the `bin` mapping:
   "version": "1.0.0",
   "type": "module",
   "bin": {
-    "xSysman": "./fileHandling.js"
+    "xSysman": "./xsysman.js"
   },
   "dependencies": {
     "chalk": "^5.3.0"
