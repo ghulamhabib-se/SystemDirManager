@@ -1,6 +1,6 @@
 import chalk from "chalk";
 import * as fs from "node:fs/promises";
-
+import path from "node:path";
 function PrintFileManageOptionSuccessMessage(message) {
   return "✅ " + message;
 }
@@ -152,5 +152,47 @@ export async function CheckFileStatOfGive(targetPath) {
       ),
     );
     throw err;
+  }
+}
+
+
+export async function ChangeWorkingDirectory(inputPath) {
+  try {
+    // 1. Handle empty input
+    if (!inputPath || !inputPath.trim()) {
+      console.log("No path provided.");
+      return;
+    }
+
+    let cleanPath = inputPath.trim();
+
+    // 2. Support '~' shortcut for home directory
+    if (cleanPath === "~") {
+      cleanPath = os.homedir();
+    } else if (cleanPath.startsWith("~/") || cleanPath.startsWith("~\\")) {
+      cleanPath = path.join(os.homedir(), cleanPath.slice(2));
+    }
+
+    // 3. Resolve relative paths (like '..' or './docs') against current directory
+    const targetDir = path.resolve(process.cwd(), cleanPath);
+
+    // 4. Verify it exists and is a folder before changing
+    const stats = await fs.stat(targetDir);
+    if (!stats.isDirectory()) {
+      console.error(`Error: "${targetDir}" is a file, not a directory.`);
+      return;
+    }
+
+    // 5. Update the working directory
+    process.chdir(targetDir);
+    console.log(`Current Directory: ${process.cwd()}`);
+  } catch (err) {
+    if (err.code === "ENOENT") {
+      console.error(`Error: Directory does not exist.`);
+    } else if (err.code === "EACCES" || err.code === "EPERM") {
+      console.error(`Error: Permission denied.`);
+    } else {
+      console.error(`Failed to change directory: ${err.message}`);
+    }
   }
 }

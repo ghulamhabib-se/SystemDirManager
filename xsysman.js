@@ -1,4 +1,4 @@
-#!/usr/bin/env node
+// #!/usr/bin/env node
 
 import * as readline from "node:readline/promises";
 import { stdin, stdout } from "node:process";
@@ -11,6 +11,7 @@ import {
   CreateNewFileInSystem,
   DeleteAFileFromSystem,
   ListContentOfGivenPath,
+  ChangeWorkingDirectory,
   ReadContentOfGivePath,
 } from "./fsService.js";
 
@@ -94,6 +95,7 @@ function GetUserConsoleOptions() {
     "List Directory Content",
     "Read File",
     "Check File Statistics",
+    "Move To Directory(cd)",
     "Restart Menu",
     "Back To Main Menu",
     "Exit Application",
@@ -243,20 +245,24 @@ async function HandleFileMangementOperations() {
 
         // RESTART MENU
         case "8": {
+          const changDirePath = await GetInput("Enter File Path > ");
+          await ChangeWorkingDirectory(changDirePath);
+          break;
+        }
+        case "9": {
           console.log(chalk.yellow("\nRestarting Menu..."));
 
           await new Promise((resolve) => setTimeout(resolve, 1000));
 
           continue;
         }
-
         // BACK
-        case "9": {
+        case "10": {
           return;
         }
 
         // EXIT
-        case "10": {
+        case "11": {
           console.log(chalk.green.bold("\nThank you for using Node System!"));
 
           process.exit(0);
