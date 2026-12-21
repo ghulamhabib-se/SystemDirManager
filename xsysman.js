@@ -1,4 +1,4 @@
-#!/usr/bin/env node
+// #!/usr/bin/env node
 import * as readline from "node:readline/promises";
 import { stdin, stdout } from "node:process";
 import chalk from "chalk";
@@ -13,7 +13,7 @@ import {
 } from "./fsService.js";
 
 function GetFolerFilePathStr() {
-  return chalk.yellow("Enter Folder/File Path/Name : ");
+  return chalk.yellow("Enter Folder/File Path/Name > ");
 }
 
 function GetUserConsoleOptions() {
@@ -29,7 +29,17 @@ function GetUserConsoleOptions() {
     "Exit",
   ];
 }
-
+function GetUserConsoleMonitoringOption() {
+  return [
+    "Get System Info",
+    "Get Current User",
+    "Get CPU Architecture",
+    "Get Network Info",
+    "Get Current Running Process",
+    "Get Current Open Port",
+    "Get Notified on Specific port",
+  ];
+}
 async function GetUserConsoleOutPut(consoleLine) {
   const rl = readline.createInterface({
     input: stdin,
@@ -42,22 +52,33 @@ async function GetUserConsoleOutPut(consoleLine) {
     rl.close();
   }
 }
-
-function DisplayConsoleUI() {
-  const consoleOption = GetUserConsoleOptions();
+function DisplaySelectUILine() {
   console.log(chalk.bold.underline.red("\nSelect an option:"));
-
-  consoleOption.forEach((opt, i) => {
+}
+function DisplayUiOptions(arr) {
+  arr.forEach((opt, i) => {
     console.log(`${chalk.cyan(i + 1)}. ${chalk.green(opt)}`);
   });
 }
-
-async function RunConsoleApp() {
-  console.clear();
+function DisplayConsoleUI() {
+  const consoleOption = GetUserConsoleOptions();
+  DisplaySelectUILine();
+  DisplayUiOptions(consoleOption);
+}
+function DisplaySystemMontiorUI() {
+  const sysMonitorOptions = GetUserConsoleMonitoringOption();
+  DisplaySelectUILine();
+  DisplayUiOptions(sysMonitorOptions);
+}
+async function GetUserSelectOptions(lineDisplay)
+{
+  const res = await GetUserConsoleOutPut(chalk.cyan(`\n${lineDisplay}`));
+  console.log(chalk.gray(`You selected >${res}\n`));
+}
+async function HandleFileMangementOperations() {
   while (true) {
     DisplayConsoleUI();
-    const res = await GetUserConsoleOutPut(chalk.cyan("\nEnter value : "));
-    console.log(chalk.gray(`You selected: ${res}\n`));
+    const res=await GetUserSelectOptions("Enter value >");
 
     try {
       switch (res) {
@@ -69,7 +90,7 @@ async function RunConsoleApp() {
         case "2": {
           const fileName = await GetUserConsoleOutPut(GetFolerFilePathStr());
           const intilaData = await GetUserConsoleOutPut(
-            chalk.yellow("Enter Initial Data : "),
+            chalk.yellow("Enter Initial Data > "),
           );
           await CreateNewFileInSystem(fileName, intilaData);
           break;
@@ -77,7 +98,7 @@ async function RunConsoleApp() {
         case "3": {
           const filePath = await GetUserConsoleOutPut(GetFolerFilePathStr());
           const appendFileData = await GetUserConsoleOutPut(
-            chalk.yellow("Enter Append Data : "),
+            chalk.yellow("Enter Append Data > "),
           );
           await AppendNewContentToFile(filePath, appendFileData);
           break;
@@ -126,9 +147,20 @@ async function RunConsoleApp() {
           console.log(chalk.red("Enter Correct Options (1-9)"));
       }
     } catch {
-      // Errors are already logged cleanly by fsService.js; keep the menu running
+        console.log(chalk.underline(chalk.red("Enter Correct options")))
     }
   }
+}
+async function HandleSystemMonitorOpertions()
+{
+  while(true)
+  {
+
+  }
+}
+async function RunConsoleApp() {
+  console.clear();
+  await HandleFileMangementOperations();
 }
 
 await RunConsoleApp();
