@@ -1,4 +1,4 @@
-# xSysman CLI — System Monitor & File Manager
+# xsysman CLI — System Monitor & File Manager
 
 A lightweight Node.js command-line tool for real-time CPU and memory monitoring, file system management, and quick terminal diagnostics.
 
@@ -36,7 +36,7 @@ A lightweight Node.js command-line tool for real-time CPU and memory monitoring,
 Run the CLI from any folder in your terminal using the `xSysman` command:
 
 ```bash
-xSysman
+xsysman
 ```
 
 ### Interactive Menu Options
@@ -65,7 +65,7 @@ Ensure your `package.json` includes the ES module flag and the `bin` mapping:
   "version": "1.0.0",
   "type": "module",
   "bin": {
-    "xSysman": "./xsysman.js"
+    "xsysman": "./xsysman.js"
   },
   "dependencies": {
     "chalk": "^5.3.0"
@@ -80,12 +80,12 @@ Ensure your `package.json` includes the ES module flag and the `bin` mapping:
 ## Troubleshooting
 
 - **Windows PowerShell Execution Policy Error:**
-  If PowerShell blocks running `xSysman`, run this once as the current user:
+  If PowerShell blocks running `xsysman`, run this once as the current user:
   ```powershell
   Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
   ```
 - **Unlinking the Command:**
-  To remove the global `xSysman` command later:
+  To remove the global `xsysman` command later:
   ```bash
   npm unlink -g xsysman
   ```
