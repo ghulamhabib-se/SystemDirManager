@@ -1,4 +1,4 @@
-// #!/usr/bin/env node
+#!/usr/bin/env node
 
 import * as readline from "node:readline/promises";
 import { stdin, stdout } from "node:process";
